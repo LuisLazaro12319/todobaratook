@@ -22,19 +22,20 @@ export function PromosCarrusel() {
   }
 
   return (
-    <div className="relative aspect-[16/5] w-full overflow-hidden bg-black">
+    <div className="relative w-full overflow-hidden bg-black">
       {PROMOS.map((promo, idx) => {
         const esExterno = promo.link.startsWith("http");
-        const clase = `absolute inset-0 block cursor-pointer transition-opacity duration-700 ${
-          idx === i ? "opacity-100" : "pointer-events-none opacity-0"
+        const clase = `block w-full cursor-pointer transition-opacity duration-700 ${
+          idx === i ? "relative opacity-100" : "pointer-events-none absolute inset-0 opacity-0"
         }`;
         const contenido = (
           <Image
             src={`${BASE_PATH}/${promo.imagen}`}
             alt={promo.titulo}
-            fill
+            width={1600}
+            height={900}
             sizes="100vw"
-            className="object-cover"
+            className="block h-auto w-full"
             priority={idx === 0}
           />
         );

@@ -137,8 +137,8 @@ export default function Home() {
       </section>
 
       {/* CINTA DESPLAZABLE */}
-      <div className="bg-acento text-black py-3.5 overflow-hidden select-none">
-        <div className="animate-marquee-loop whitespace-nowrap flex items-center gap-8 text-sm font-black uppercase tracking-wider">
+      <div className="bg-acento text-black py-2 md:py-3.5 overflow-hidden select-none">
+        <div className="animate-marquee-loop whitespace-nowrap flex items-center gap-6 md:gap-8 text-xs md:text-sm font-black uppercase tracking-wider">
           {[...TEXTOS_CINTA, ...TEXTOS_CINTA, ...TEXTOS_CINTA, ...TEXTOS_CINTA].map((texto, i) => (
             <span key={i} className="flex items-center gap-8">
               <span>{texto}</span>
