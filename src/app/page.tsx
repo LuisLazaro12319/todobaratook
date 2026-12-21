@@ -70,8 +70,8 @@ export default function Home() {
       {/* HERO PRINCIPAL (PC) */}
       <section className="relative hidden md:flex w-full min-h-[82vh] bg-background text-foreground overflow-hidden items-center">
         <div className="relative z-20 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full bg-superficie border border-borde px-3 py-1 text-xs text-tenue">
                 <span className="h-2 w-2 rounded-full bg-acento animate-pulse" />
                 <span className="font-medium tracking-wide uppercase text-[11px]">
@@ -115,22 +115,26 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex justify-center">
+            <div className="lg:col-span-6 flex justify-center lg:-mr-6">
               <a
                 href={MARCA.tiktok}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Mirá nuestros Lives en TikTok"
-                className="block w-full max-w-md overflow-hidden rounded-2xl border border-borde bg-black shadow-2xl transition-transform hover:scale-[1.01]"
+                className="relative block w-full overflow-hidden transition-transform hover:scale-[1.01]"
               >
                 <Image
                   src={`${BASE_PATH}/promos/tiktok-live.jpg`}
                   alt={`TikTok Live ${MARCA.nombre}`}
                   width={1200}
-                  height={1200}
+                  height={675}
                   priority
                   className="block h-auto w-full"
                 />
+                <div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-background via-background/60 to-transparent" />
+                <div className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-background to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-background to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-background to-transparent" />
               </a>
             </div>
           </div>
