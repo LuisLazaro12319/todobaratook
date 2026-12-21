@@ -23,16 +23,12 @@ export function PromosCarrusel() {
 
   return (
     <div className="relative aspect-[16/5] w-full overflow-hidden bg-black">
-      {PROMOS.map((promo, idx) => (
-        <button
-          key={promo.imagen}
-          type="button"
-          onClick={irAOfertas}
-          aria-label={`Ver ${promo.titulo}`}
-          className={`absolute inset-0 cursor-pointer transition-opacity duration-700 ${
-            idx === i ? "opacity-100" : "pointer-events-none opacity-0"
-          }`}
-        >
+      {PROMOS.map((promo, idx) => {
+        const esExterno = promo.link.startsWith("http");
+        const clase = `absolute inset-0 block cursor-pointer transition-opacity duration-700 ${
+          idx === i ? "opacity-100" : "pointer-events-none opacity-0"
+        }`;
+        const contenido = (
           <Image
             src={`${BASE_PATH}/${promo.imagen}`}
             alt={promo.titulo}
@@ -41,8 +37,31 @@ export function PromosCarrusel() {
             className="object-cover"
             priority={idx === 0}
           />
-        </button>
-      ))}
+        );
+
+        return esExterno ? (
+          <a
+            key={promo.imagen}
+            href={promo.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={promo.titulo}
+            className={clase}
+          >
+            {contenido}
+          </a>
+        ) : (
+          <button
+            key={promo.imagen}
+            type="button"
+            onClick={irAOfertas}
+            aria-label={`Ver ${promo.titulo}`}
+            className={clase}
+          >
+            {contenido}
+          </button>
+        );
+      })}
 
       {total > 1 && (
         <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-2">
