@@ -53,17 +53,25 @@ export function HeroPerfilMovil() {
 
   return (
     <section className="md:hidden bg-background text-foreground">
-      {/* BANNER SUPERIOR (proporción natural para que entre completo sin recorte) */}
-      <div className="relative w-full overflow-hidden bg-[#0e0e11]">
-        <Image
-          src={`${BASE_PATH}/prod/banner-perfil.jpg`}
-          alt={`Banner ${MARCA.nombre}`}
-          width={1200}
-          height={675}
-          priority
-          className="block h-auto w-full"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/45" />
+      {/* BANNER SUPERIOR (foto completa de TikTok Live; al tocar abre el TikTok del dueño) */}
+      <div className="relative w-full overflow-hidden bg-black">
+        <a
+          href={MARCA.tiktok}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Mirá nuestros Lives en TikTok"
+          className="block w-full"
+        >
+          <Image
+            src={`${BASE_PATH}/promos/tiktok-live.jpg`}
+            alt={`TikTok Live ${MARCA.nombre}`}
+            width={1200}
+            height={1200}
+            priority
+            className="block h-auto w-full pb-4"
+          />
+        </a>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/35" />
 
         {/* Botones flotantes arriba a la derecha (Compartir + Tema claro/oscuro) */}
         <div className="absolute right-3 top-3 z-10 flex items-center gap-2">

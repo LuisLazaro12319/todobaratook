@@ -68,23 +68,9 @@ export default function Home() {
       <HeroPerfilMovil />
 
       {/* HERO PRINCIPAL (PC) */}
-      <section className="relative hidden md:flex w-full min-h-[85vh] lg:min-h-[90vh] bg-background text-foreground overflow-hidden items-center">
-        <div className="absolute inset-y-0 right-0 w-full lg:w-[50vw] xl:w-[45vw] h-full pointer-events-none z-0">
-          <Image
-            src={`${BASE_PATH}/fondo-inicio.jpg`}
-            alt={`Modelo ${MARCA.nombre}`}
-            fill
-            priority
-            className="object-cover object-center lg:object-top"
-          />
-          <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-background via-background/60 to-transparent z-10 hidden lg:block" />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/60 to-background lg:hidden z-10" />
-          <div className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-background to-transparent z-10" />
-          <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-background to-transparent z-10" />
-        </div>
-
-        <div className="relative z-20 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <section className="relative hidden md:flex w-full min-h-[82vh] bg-background text-foreground overflow-hidden items-center">
+        <div className="relative z-20 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full bg-superficie border border-borde px-3 py-1 text-xs text-tenue">
                 <span className="h-2 w-2 rounded-full bg-acento animate-pulse" />
@@ -127,6 +113,25 @@ export default function Home() {
                   </div>
                 ))}
               </div>
+            </div>
+
+            <div className="lg:col-span-5 flex justify-center">
+              <a
+                href={MARCA.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Mirá nuestros Lives en TikTok"
+                className="block w-full max-w-md overflow-hidden rounded-2xl border border-borde bg-black shadow-2xl transition-transform hover:scale-[1.01]"
+              >
+                <Image
+                  src={`${BASE_PATH}/promos/tiktok-live.jpg`}
+                  alt={`TikTok Live ${MARCA.nombre}`}
+                  width={1200}
+                  height={1200}
+                  priority
+                  className="block h-auto w-full"
+                />
+              </a>
             </div>
           </div>
         </div>

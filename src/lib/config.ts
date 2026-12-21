@@ -49,13 +49,7 @@ export const FONDOS = {
  * Promos / ofertas del carrusel del inicio. Vacío = no se muestra la sección.
  * (Luis sube la imagen promo nueva después desde el repo o el panel).
  */
-export const PROMOS: { imagen: string; titulo: string; link: string }[] = [
-  {
-    imagen: "promos/tiktok-live.jpg",
-    titulo: "Mirá nuestros Lives en TikTok",
-    link: "https://www.tiktok.com/@todobaratook2?_r=1&_t=ZM-92oH0bUyiyW",
-  },
-];
+export const PROMOS: { imagen: string; titulo: string; link: string }[] = [];
 
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
