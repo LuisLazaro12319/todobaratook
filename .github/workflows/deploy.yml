@@ -29,8 +29,8 @@ jobs:
 
       - run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /tienda-urbana
-          NEXT_PUBLIC_SITIO: https://luislazaro12319.github.io/tienda-urbana
+          NEXT_PUBLIC_BASE_PATH: /todobaratook
+          NEXT_PUBLIC_SITIO: https://luislazaro12319.github.io/todobaratook
 
       # Sin esto, GitHub Pages ignora la carpeta _next/ por empezar con guión bajo.
       - run: touch out/.nojekyll
