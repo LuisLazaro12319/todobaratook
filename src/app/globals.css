@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* Paleta Blanco y Negro por defecto (fondo negro, acento blanco puro). */
+:root {
+  --background: #050506;
+  --superficie: #111114;
+  --borde: #27272a;
+  --foreground: #fafafa;
+  --tenue: #a1a1aa;
+  --acento: #ffffff;
+  --acento-fuerte: #d4d4d8;
+}
+
+/* Modo día: blanco puro + negro puro. */
+:root[data-theme="light"] {
+  --background: #ffffff;
+  --superficie: #f4f4f5;
+  --borde: #e4e4e7;
+  --foreground: #09090b;
+  --tenue: #52525b;
+  --acento: #111111;
+  --acento-fuerte: #27272a;
+}
+
+:root[data-theme="light"] .bg-acento.text-black {
+  color: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-superficie: var(--superficie);
+  --color-borde: var(--borde);
+  --color-foreground: var(--foreground);
+  --color-tenue: var(--tenue);
+  --color-acento: var(--acento);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tema oscuro fijo por defecto; no seguimos el tema del sistema. */
+html {
+  color-scheme: dark;
+}
+
+.titulo-display {
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
