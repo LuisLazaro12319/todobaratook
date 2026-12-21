@@ -5,13 +5,13 @@
 
 export const CLAVE_ACENTO = "todobaratook.acento";
 
-/** Colores sugeridos. El primero (Blanco y Negro) es el default del sitio. */
+/** Colores sugeridos. El primero (Violeta) es el default del sitio. */
 export const PALETAS: { n: string; hex: string }[] = [
+  { n: "Violeta", hex: "#8b5cf6" },
   { n: "Blanco y Negro", hex: "#ffffff" },
   { n: "Dorado", hex: "#f5c542" },
   { n: "Rosa", hex: "#dd5498" },
   { n: "Celeste", hex: "#2ba6e8" },
-  { n: "Violeta", hex: "#8b5cf6" },
   { n: "Verde", hex: "#22b07d" },
 ];
 

@@ -70,8 +70,8 @@ export default function Home() {
       {/* HERO PRINCIPAL (PC) */}
       <section className="relative hidden md:flex w-full min-h-[82vh] bg-background text-foreground overflow-hidden items-center">
         <div className="relative z-20 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-5 space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6 space-y-5">
               <div className="inline-flex items-center gap-2 rounded-full bg-superficie border border-borde px-3 py-1 text-xs text-tenue">
                 <span className="h-2 w-2 rounded-full bg-acento animate-pulse" />
                 <span className="font-medium tracking-wide uppercase text-[11px]">
@@ -80,7 +80,7 @@ export default function Home() {
               </div>
 
               <h1 className="text-4xl sm:text-5xl xl:text-6xl font-black uppercase tracking-tight leading-[0.95] text-foreground">
-                TODOBARATOOK <br />
+                TODO<span className="text-acento">BARATO</span>OK <br />
                 MODA &amp; PRENDAS <br />
                 <span className="text-acento">AL MEJOR PRECIO</span>
               </h1>
@@ -115,25 +115,22 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 flex justify-end lg:-mr-16 xl:-mr-24">
+            <div className="lg:col-span-6 flex justify-center">
               <a
                 href={MARCA.tiktok}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Mirá nuestros Lives en TikTok"
-                className="relative block h-[480px] lg:h-[555px] w-full overflow-hidden transition-transform hover:scale-[1.01]"
+                className="block w-full max-w-md lg:max-w-lg overflow-hidden rounded-2xl border border-borde bg-superficie shadow-2xl transition-transform hover:scale-[1.01]"
               >
                 <Image
-                  src={`${BASE_PATH}/promos/tiktok-live.jpg`}
+                  src={`${BASE_PATH}/promos/tiktok-live-pc.jpg`}
                   alt={`TikTok Live ${MARCA.nombre}`}
-                  fill
-                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  width={900}
+                  height={1200}
                   priority
-                  className="object-cover object-[35%_center]"
+                  className="block h-auto w-full"
                 />
-                <div className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-background via-background/55 to-transparent" />
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-background to-transparent" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-background to-transparent" />
               </a>
             </div>
           </div>
@@ -170,7 +167,7 @@ export default function Home() {
               EL CATÁLOGO
             </p>
             <h2 className="text-3xl font-black uppercase tracking-tight text-foreground sm:text-4xl">
-              NUESTRAS PRENDAS
+              NUESTRAS <span className="text-acento">PRENDAS</span>
             </h2>
             <p className="mt-1.5 text-xs font-bold text-tenue">
               Compra mínima {precio(COMPRA_MINIMA_ARS)} · Armá tu pedido y envialo por WhatsApp

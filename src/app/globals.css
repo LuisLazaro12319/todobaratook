@@ -1,28 +1,29 @@
 @import "tailwindcss";
 
-/* Paleta Blanco y Negro por defecto (fondo negro, acento blanco puro). */
+/* Paleta Violeta + Negro por defecto (modo nocturno). */
 :root {
   --background: #050506;
-  --superficie: #111114;
-  --borde: #27272a;
+  --superficie: #111116;
+  --borde: #272730;
   --foreground: #fafafa;
   --tenue: #a1a1aa;
-  --acento: #ffffff;
-  --acento-fuerte: #d4d4d8;
+  --acento: #8b5cf6;
+  --acento-fuerte: #7c3aed;
 }
 
-/* Modo día: blanco puro + negro puro. */
+/* Modo día: Violeta + Blanco. */
 :root[data-theme="light"] {
   --background: #ffffff;
-  --superficie: #f4f4f5;
+  --superficie: #f5f3ff;
   --borde: #e4e4e7;
   --foreground: #09090b;
   --tenue: #52525b;
-  --acento: #111111;
-  --acento-fuerte: #27272a;
+  --acento: #7c3aed;
+  --acento-fuerte: #6d28d9;
 }
 
-:root[data-theme="light"] .bg-acento.text-black {
+/* Texto blanco legible sobre botones violeta en ambos modos. */
+.bg-acento.text-black {
   color: #ffffff;
 }
 
