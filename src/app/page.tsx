@@ -129,7 +129,7 @@ export default function Home() {
                   fill
                   sizes="(min-width: 1024px) 58vw, 100vw"
                   priority
-                  className="object-cover object-right"
+                  className="object-cover object-[35%_center]"
                 />
                 <div className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-background via-background/55 to-transparent" />
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-background to-transparent" />
