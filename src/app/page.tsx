@@ -121,15 +121,15 @@ export default function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Mirá nuestros Lives en TikTok"
-                className="relative block w-full overflow-hidden transition-transform hover:scale-[1.01]"
+                className="relative block h-[430px] lg:h-[495px] w-full overflow-hidden transition-transform hover:scale-[1.01]"
               >
                 <Image
                   src={`${BASE_PATH}/promos/tiktok-live.jpg`}
                   alt={`TikTok Live ${MARCA.nombre}`}
-                  width={1200}
-                  height={675}
+                  fill
+                  sizes="(min-width: 1024px) 58vw, 100vw"
                   priority
-                  className="block h-auto w-full"
+                  className="object-cover object-right"
                 />
                 <div className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-background via-background/55 to-transparent" />
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-background to-transparent" />
