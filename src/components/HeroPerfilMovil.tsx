@@ -107,8 +107,8 @@ export function HeroPerfilMovil() {
 
         {/* Logo circular centrado justo en el punto medio de la línea de corte */}
         <div className="pointer-events-none -mt-12 mb-3 flex justify-center">
-          <div className="pointer-events-auto flex h-24 w-24 items-center justify-center rounded-full border-2 border-acento bg-superficie shadow-xl ring-4 ring-background">
-            <Logo alto={48} />
+          <div className="pointer-events-auto flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-2 border-acento bg-white shadow-xl ring-4 ring-background">
+            <Logo alto={92} />
           </div>
         </div>
 
@@ -123,7 +123,7 @@ export function HeroPerfilMovil() {
           </p>
 
           <p className="text-xs text-foreground/90">
-            <span className="font-bold text-acento">Flores</span>
+            <span className="font-bold text-acento">Abierto</span>
             <span className="mx-1.5 text-tenue">·</span>
             <span>Mar, Jue y Sáb 13 a 15 hs</span>
           </p>

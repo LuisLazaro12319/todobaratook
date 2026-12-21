@@ -8,11 +8,11 @@
  * Formato: código de país + área sin el 0 + 9 + número sin el 15.
  */
 export const WHATSAPP = {
-  minorista: "5491156199449",
-  mayorista: "5491156199449",
+  minorista: "5491133784160",
+  mayorista: "5491133784160",
 } as const;
 
-export const TEL_MAYORISTA_VISIBLE = "+54 9 11 5619-9449";
+export const TEL_MAYORISTA_VISIBLE = "+54 9 11 3378-4160";
 
 export const MARCA = {
   nombre: "Todobaratook",
