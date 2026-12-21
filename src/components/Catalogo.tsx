@@ -8,7 +8,7 @@ import { ProductoCard } from "@/components/ProductoCard";
 import { ProductoModal } from "@/components/ProductoModal";
 import type { Categoria, Producto } from "@/lib/types";
 
-type Filtro = Categoria | "todos" | "ofertas";
+type Filtro = string;
 
 export function Catalogo({ productos: productosIniciales }: { productos: Producto[] }) {
   const { productos: productosContexto, categoriasExtra } = useTienda();
