@@ -8,7 +8,7 @@ import {
   useMemo,
   useState,
 } from "react";
-import { getProducto } from "@/data/productos";
+import { productos as PRODUCTOS_BASE } from "@/data/productos";
 import {
   FILAS_MEDIDA_BASE,
   MEDIDAS_ESTANDAR_POR_CATEGORIA,
@@ -32,6 +32,8 @@ type LineaCarrito = ItemCarrito & {
 };
 
 type Tienda = {
+  productos: Producto[];
+  setProductos: React.Dispatch<React.SetStateAction<Producto[]>>;
   modo: Modo;
   setModo: (modo: Modo) => void;
   items: ItemCarrito[];
@@ -72,6 +74,7 @@ function mismaLinea(a: ItemCarrito, b: ItemCarrito) {
 }
 
 export function TiendaProvider({ children }: { children: React.ReactNode }) {
+  const [productos, setProductos] = useState<Producto[]>(PRODUCTOS_BASE);
   const [modo, setModoState] = useState<Modo>("mayorista");
   const [items, setItems] = useState<ItemCarrito[]>([]);
   const [carritoAbierto, setCarritoAbierto] = useState(false);
@@ -174,12 +177,12 @@ export function TiendaProvider({ children }: { children: React.ReactNode }) {
 
   const lineas = useMemo(() => {
     return items.flatMap((item) => {
-      const producto = getProducto(item.slug);
+      const producto = productos.find((p) => p.slug === item.slug);
       if (!producto) return []; // producto dado de baja después de guardarse
       const unitario = precioDe(producto);
       return [{ ...item, producto, unitario, subtotal: unitario * item.cantidad }];
     });
-  }, [items, precioDe]);
+  }, [items, productos, precioDe]);
 
   const unidades = useMemo(
     () => lineas.reduce((acc, l) => acc + l.cantidad, 0),
@@ -259,6 +262,8 @@ export function TiendaProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const valor: Tienda = {
+    productos,
+    setProductos,
     modo,
     setModo,
     items,

@@ -55,11 +55,13 @@ export function ProductoModal({
 
   const color = producto.colores[colorIdx] ?? producto.colores[0];
   const unitario = precioDe(producto);
-  const fotoPrincipal = color?.foto
-    ? `${BASE_PATH}/prod/${color.foto}`
-    : producto.foto
-      ? `${BASE_PATH}/prod/${producto.slug}.jpg`
-      : null;
+  const fotoPrincipal = producto.fotoUrl
+    ? producto.fotoUrl
+    : color?.foto
+      ? `${BASE_PATH}/prod/${color.foto}`
+      : producto.foto
+        ? `${BASE_PATH}/prod/${producto.slug}.jpg`
+        : null;
 
   function handleAgregar() {
     if (!producto || !talle || producto.sinStock) return;

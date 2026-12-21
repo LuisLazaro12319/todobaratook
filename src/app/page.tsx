@@ -121,7 +121,7 @@ export default function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Mirá nuestros Lives en TikTok"
-                className="relative block h-[430px] lg:h-[495px] w-full overflow-hidden transition-transform hover:scale-[1.01]"
+                className="relative block h-[480px] lg:h-[555px] w-full overflow-hidden transition-transform hover:scale-[1.01]"
               >
                 <Image
                   src={`${BASE_PATH}/promos/tiktok-live.jpg`}

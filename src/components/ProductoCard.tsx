@@ -24,7 +24,13 @@ export function ProductoCard({
     <>
       <div className="relative aspect-[4/5] overflow-hidden">
         <div className="h-full w-full transition-transform duration-500 group-hover:scale-[1.04]">
-          {producto.foto ? (
+          {producto.fotoUrl ? (
+            <img
+              src={producto.fotoUrl}
+              alt={producto.nombre}
+              className="h-full w-full object-cover"
+            />
+          ) : producto.foto ? (
             <Image
               src={`${BASE_PATH}/prod/${producto.slug}.jpg`}
               alt={producto.nombre}

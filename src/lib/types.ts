@@ -38,6 +38,8 @@ export type Producto = {
   /** Si true, hay una foto real en /public/prod/<slug>.jpg. Si no, se usa la
    *  silueta de PrendaPlaceholder. */
   foto?: boolean;
+  /** Data URL temporal subida desde el panel admin en modo demo. */
+  fotoUrl?: string;
 };
 
 export type ItemCarrito = {

@@ -3,13 +3,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { CATEGORIAS } from "@/data/productos";
+import { useTienda } from "@/context/TiendaContext";
 import { ProductoCard } from "@/components/ProductoCard";
 import { ProductoModal } from "@/components/ProductoModal";
 import type { Categoria, Producto } from "@/lib/types";
 
 type Filtro = Categoria | "todos" | "ofertas";
 
-export function Catalogo({ productos }: { productos: Producto[] }) {
+export function Catalogo({ productos: productosIniciales }: { productos: Producto[] }) {
+  const { productos: productosContexto, categoriasExtra } = useTienda();
+  const productos = productosContexto.length > 0 || productosIniciales.length === 0 ? productosContexto : productosIniciales;
   const [filtro, setFiltro] = useState<Filtro>("todos");
   const [busqueda, setBusqueda] = useState("");
   const [buscadorMovilAbierto, setBuscadorMovilAbierto] = useState(false);
@@ -20,8 +23,11 @@ export function Catalogo({ productos }: { productos: Producto[] }) {
   const hayOfertas = useMemo(() => productos.some((p) => p.oferta), [productos]);
 
   const categorias = useMemo(
-    () => CATEGORIAS.filter((c) => productos.some((p) => p.categoria === c.id)),
-    [productos],
+    () =>
+      [...CATEGORIAS, ...categoriasExtra].filter((c) =>
+        productos.some((p) => p.categoria === c.id),
+      ),
+    [productos, categoriasExtra],
   );
 
   /* eslint-disable react-hooks/set-state-in-effect */

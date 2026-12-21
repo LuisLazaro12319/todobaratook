@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { productos as PRODUCTOS_BASE, CATEGORIAS } from "@/data/productos";
+import { CATEGORIAS } from "@/data/productos";
 import { TALLES_DISPONIBLES } from "@/data/medidasTalles";
 import { precio } from "@/lib/formato";
 import { SelectorPaleta } from "@/components/SelectorPaleta";
@@ -25,6 +25,8 @@ const COLORES_PALETA: Color[] = [
 
 export function AdminPanel() {
   const {
+    productos: lista,
+    setProductos: setLista,
     nieveActiva,
     setNieveActiva,
     medidasTalles,
@@ -36,8 +38,8 @@ export function AdminPanel() {
   const [tab, setTab] = useState<"productos" | "talles" | "datos">("productos");
   const [catMedidas, setCatMedidas] = useState<string>("buzos");
   const [nuevaCategoriaNombre, setNuevaCategoriaNombre] = useState("");
-  const [lista, setLista] = useState<Producto[]>(PRODUCTOS_BASE);
   const [guardadoMsg, setGuardadoMsg] = useState("");
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const todasCategorias = [...CATEGORIAS, ...categoriasExtra];
 
@@ -257,7 +259,7 @@ export function AdminPanel() {
             <div className="divide-y divide-borde overflow-hidden rounded-2xl border border-borde bg-superficie">
               {lista.map((p, idx) => {
                 const catNombre =
-                  CATEGORIAS.find((c) => c.id === p.categoria)?.nombre ?? p.categoria;
+                  todasCategorias.find((c) => c.id === p.categoria)?.nombre ?? p.categoria;
                 return (
                   <div
                     key={p.slug}
@@ -265,9 +267,9 @@ export function AdminPanel() {
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <div className="flex h-14 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-borde bg-background">
-                        {p.foto ? (
+                        {p.fotoUrl || p.foto ? (
                           <img
-                            src={`${BASE_PATH}/prod/${p.slug}.jpg`}
+                            src={p.fotoUrl ?? `${BASE_PATH}/prod/${p.slug}.jpg`}
                             alt={p.nombre}
                             className="h-full w-full object-cover"
                           />
@@ -554,9 +556,9 @@ export function AdminPanel() {
               {/* Foto principal */}
               <div className="w-full shrink-0 space-y-2 sm:w-40">
                 <div className="flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-2xl border border-borde bg-background">
-                  {editando.draft.foto ? (
+                  {editando.draft.fotoUrl || editando.draft.foto ? (
                     <img
-                      src={`${BASE_PATH}/prod/${editando.draft.slug}.jpg`}
+                      src={editando.draft.fotoUrl ?? `${BASE_PATH}/prod/${editando.draft.slug}.jpg`}
                       alt={editando.draft.nombre || "Producto"}
                       className="h-full w-full object-cover"
                     />
@@ -674,11 +676,29 @@ export function AdminPanel() {
                     <span className="text-xs text-tenue">Foto principal</span>
                   )}
                 </div>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (!file || !editando) return;
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                      const url = typeof reader.result === "string" ? reader.result : undefined;
+                      if (!url) return;
+                      setEditando((prev) =>
+                        prev ? { ...prev, draft: { ...prev.draft, fotoUrl: url } } : prev,
+                      );
+                    };
+                    reader.readAsDataURL(file);
+                    e.target.value = "";
+                  }}
+                />
                 <button
                   type="button"
-                  onClick={() =>
-                    mostrarAviso("En producción acá subís o encuadrás la foto desde el celu.")
-                  }
+                  onClick={() => fileInputRef.current?.click()}
                   className="w-full rounded-xl bg-acento py-2 text-xs font-black text-black"
                 >
                   Subir foto
